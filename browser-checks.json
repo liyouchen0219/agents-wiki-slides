@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-22",
+  "slides_checked": 11,
+  "keyboard": "PASS",
+  "queries": [
+    "工具",
+    "停止",
+    "Reflection"
+  ],
+  "mobile": {
+    "width": 390,
+    "body": 390
+  },
+  "console_errors": [],
+  "sizes": [
+    {
+      "page": "s1",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s2",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s3",
+      "width": 1440,
+      "client": 1440,
+      "height": 658
+    },
+    {
+      "page": "s4",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s5",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s6",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s7",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s8",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s9",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s10",
+      "width": 1440,
+      "client": 1440,
+      "height": 650
+    },
+    {
+      "page": "s11",
+      "width": 1440,
+      "client": 1440,
+      "height": 658
+    }
+  ]
+}

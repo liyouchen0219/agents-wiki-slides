@@ -1,0 +1,99 @@
+{
+  "date": "2026-11-22",
+  "discussion": "使用者在生成 Wiki 前選擇 AI Agents 入門",
+  "source_failure": "初始醫電提案的 Analog Devices 擷取發生 ReadTimeout，之後主題改為 AI Agents",
+  "agents_ingest": {
+    "success": 6,
+    "failures": 0
+  },
+  "wiki": {
+    "source_summaries": 6,
+    "concepts": 6
+  },
+  "slides": 11,
+  "browser": {
+    "date": "2026-11-22",
+    "slides_checked": 11,
+    "keyboard": "PASS",
+    "queries": [
+      "工具",
+      "停止",
+      "Reflection"
+    ],
+    "mobile": {
+      "width": 390,
+      "body": 390
+    },
+    "console_errors": [],
+    "sizes": [
+      {
+        "page": "s1",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s2",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s3",
+        "width": 1440,
+        "client": 1440,
+        "height": 658
+      },
+      {
+        "page": "s4",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s5",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s6",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s7",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s8",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s9",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s10",
+        "width": 1440,
+        "client": 1440,
+        "height": 650
+      },
+      {
+        "page": "s11",
+        "width": 1440,
+        "client": 1440,
+        "height": 658
+      }
+    ]
+  },
+  "revision": "正文檢查移到來源寫入 Wiki 之前，概念引用檢查置於生成大綱之前",
+  "limits": "一次執行的失敗分布無法推論長期錯誤率，形式引用檢查無法保證摘要語意正確"
+}
