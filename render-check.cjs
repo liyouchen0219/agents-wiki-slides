@@ -24,6 +24,7 @@ const path = require('node:path');
     if(await visible.count()!==1)throw Error('Slide visibility');
     const label=await page.locator('#position').textContent();
     if(label!==`${i} / 11`)throw Error('Position mismatch '+label);
+    await page.screenshot({path:path.join(out,`slide-${String(i).padStart(2,'0')}.png`),fullPage:true});
     sizes.push(await visible.evaluate(e=>({page:e.id,width:e.scrollWidth,client:e.clientWidth,height:e.scrollHeight})));
     if(i===3)await page.screenshot({path:path.join(out,'02_Agent循環.png'),fullPage:true});
     if(i===9)await page.screenshot({path:path.join(out,'03_Wiki與簡報對應.png'),fullPage:true});
