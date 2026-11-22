@@ -1,0 +1,62 @@
+[
+  {
+    "id": "S01",
+    "title": "Anthropic · Building effective agents",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "topic": "工作流程、代理與評估修訂",
+    "status": 200,
+    "chars": 18319,
+    "sha256": "2a77cf3a0b413483d946424d7cd7f234ecf4d90b8880db0e939e224fce843f58",
+    "fetched_at": "2026-11-22T12:58:31.010853+00:00"
+  },
+  {
+    "id": "S02",
+    "title": "Hugging Face · What is an Agent?",
+    "url": "https://huggingface.co/learn/agents-course/en/unit1/what-are-agents",
+    "topic": "模型、目標與行動",
+    "status": 200,
+    "chars": 7639,
+    "sha256": "eb39ab37dece655aaaac8b4540f1bd8592006b5e4431a8a042599353acd63275",
+    "fetched_at": "2026-11-22T12:58:30.977821+00:00"
+  },
+  {
+    "id": "S03",
+    "title": "Hugging Face · Agent cycle",
+    "url": "https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure",
+    "topic": "規劃行動觀察循環",
+    "status": 200,
+    "chars": 5666,
+    "sha256": "65ed271d327c7417d5ec5519885987ec04b603ca9b528b9f5d22c516fa1b4581",
+    "fetched_at": "2026-11-22T12:58:30.953581+00:00"
+  },
+  {
+    "id": "S04",
+    "title": "Hugging Face · Tools",
+    "url": "https://huggingface.co/learn/agents-course/en/unit1/tools",
+    "topic": "工具說明與外部執行",
+    "status": 200,
+    "chars": 12999,
+    "sha256": "c24cb65c03a407c3f7f70c4d32b9e2bf7cf6a8c32d3a45aa29deda62623784c7",
+    "fetched_at": "2026-11-22T12:58:31.087940+00:00"
+  },
+  {
+    "id": "S05",
+    "title": "LangGraph · Workflows and agents",
+    "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+    "topic": "路由與評估迴圈",
+    "status": 200,
+    "chars": 24430,
+    "sha256": "e262370e9504b23a170f61f881d2edd07a16a7705209eb3cc71209f248e1e80e",
+    "fetched_at": "2026-11-22T12:58:31.089256+00:00"
+  },
+  {
+    "id": "S06",
+    "title": "LangGraph · Interrupts",
+    "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "topic": "中斷、狀態與人工確認",
+    "status": 200,
+    "chars": 38907,
+    "sha256": "33967728b9820109f004bfa586011344e644474478fe277a85a4d7ea0f405d06",
+    "fetched_at": "2026-11-22T12:58:30.856664+00:00"
+  }
+]
