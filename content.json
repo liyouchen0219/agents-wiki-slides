@@ -1,29 +1,251 @@
 {
   "discussion": {
-    "proposal": "先提出醫電訊號或 AI Agents 入門兩個方向，確認讀者是初學者並用官方資料建立 Wiki。",
-    "user_choice": "改成 AI Agents 入門",
+    "proposal": "先討論主題、初學者的需求與官方資料範圍。",
+    "user_choice": "AI Agents 入門",
     "scope": "介紹 Agent、工具、觀察回饋、Reflection、Planning、停止條件與人工確認。",
-    "goals": ["畫出基本 Agent loop", "辨識三種設計方式", "說明檢查與停止條件"]
+    "goals": [
+      "畫出基本 Agent loop",
+      "辨識三種設計方式",
+      "說明檢查與停止條件"
+    ]
   },
   "concepts": [
-    {"id":"agent","title":"Agent 與工作流程","sources":["S01","S02"],"text":"Agent 系統以模型選擇下一步與工具，根據回饋調整行動。固定工作流程則由程式預先決定主要路徑。兩者可組合使用，選擇取決於任務是否需要動態決策。","example":"整理課堂報告時，可先用固定流程擷取資料，再讓模型依缺漏選擇補查主題。","related":["loop","tools","planning"]},
-    {"id":"loop","title":"行動與觀察循環","sources":["S03"],"text":"模型根據目標選擇行動，程式執行工具並回傳 observation，再把觀察結果加入下一輪輸入。流程需要成功條件與步數限制。本文的決策說明只保留可核對的行動摘要。","example":"查文章發表日期時，若第一頁沒有日期，記錄缺漏後改查原始論文頁，再回傳來源。","related":["tools","reflection","safety"]},
-    {"id":"tools","title":"工具使用與執行邊界","sources":["S04"],"text":"工具要提供名稱、用途、輸入參數與回傳格式。模型提出工具呼叫後，由外部程式執行並回傳結果。工具錯誤也要轉成可觀察的回饋。","example":"calculator 的輸入為算式，回傳計算結果或格式錯誤。模型收到格式錯誤後可以修正參數。","related":["loop","safety"]},
-    {"id":"reflection","title":"Reflection 的檢查與修訂","sources":["S01","S05"],"text":"先生成草稿，再依明確標準檢查，將具體意見提供給修訂節點。評估器本身也可能出錯，因此應以來源或可執行規則核對。設定最大修訂次數，超過時保留未解決問題。","example":"摘要審查員核對每個主張的來源，發現缺少依據時退回補查或刪除該主張。","related":["loop","planning"]},
-    {"id":"planning","title":"Planning 與固定路徑","sources":["S01","S05"],"text":"先將目標拆成子任務，再依結果執行或調整計畫。orchestrator-worker 模式可讓模型決定子任務。固定程式路徑也能包含規劃節點，需交代決策由誰控制。","example":"研究主題簡報先列教學目標，再分配定義、案例與限制三個子題，每個子題完成後核對來源。","related":["agent","reflection"]},
-    {"id":"safety","title":"停止條件與人工確認","sources":["S01","S06"],"text":"為迴圈設定成功、超時或最大步數等停止條件。需要人類決策時可暫停並保存狀態，收到外部輸入後恢復。LangGraph 的 interrupt 恢復時會重跑節點開頭，前段副作用需考慮重複執行。","example":"資料檢查超過兩輪仍缺來源，就標記待補並停止發布。寄信等外部動作可安排人工確認。","related":["loop","tools"]}
+    {
+      "id": "agent",
+      "title": "Agent 與工作流程",
+      "sources": [
+        "S01",
+        "S02"
+      ],
+      "text": "Agent 系統以模型選擇下一步與工具，根據回饋調整行動。固定工作流程則由程式預先決定主要路徑。兩者可組合使用，選擇取決於任務是否需要動態決策。",
+      "example": "整理課堂報告時，可先用固定流程擷取資料，再讓模型依缺漏選擇補查主題。",
+      "related": [
+        "loop",
+        "tools",
+        "planning"
+      ]
+    },
+    {
+      "id": "loop",
+      "title": "行動與觀察循環",
+      "sources": [
+        "S03"
+      ],
+      "text": "模型根據目標選擇行動，程式執行工具並回傳 observation，再把觀察結果加入下一輪輸入。流程需要成功條件與步數限制。本文的決策說明只保留可核對的行動摘要。",
+      "example": "查文章發表日期時，若第一頁沒有日期，記錄缺漏後改查原始論文頁，再回傳來源。",
+      "related": [
+        "tools",
+        "reflection",
+        "safety"
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "工具使用與執行邊界",
+      "sources": [
+        "S04"
+      ],
+      "text": "工具要提供名稱、用途、輸入參數與回傳格式。模型提出工具呼叫後，由外部程式執行並回傳結果。工具錯誤也要轉成可觀察的回饋。",
+      "example": "calculator 的輸入為算式，回傳計算結果或格式錯誤。模型收到格式錯誤後可以修正參數。",
+      "related": [
+        "loop",
+        "safety"
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection 的檢查與修訂",
+      "sources": [
+        "S01",
+        "S05"
+      ],
+      "text": "先生成草稿，再依明確標準檢查，將具體意見提供給修訂節點。評估器本身也可能出錯，因此應以來源或可執行規則核對。設定最大修訂次數，超過時保留未解決問題。",
+      "example": "摘要審查員核對每個主張的來源，發現缺少依據時退回補查或刪除該主張。",
+      "related": [
+        "loop",
+        "planning"
+      ]
+    },
+    {
+      "id": "planning",
+      "title": "Planning 與固定路徑",
+      "sources": [
+        "S01",
+        "S05"
+      ],
+      "text": "先將目標拆成子任務，再依結果執行或調整計畫。orchestrator-worker 模式可讓模型決定子任務。固定程式路徑也能包含規劃節點，需交代決策由誰控制。",
+      "example": "研究主題簡報先列教學目標，再分配定義、案例與限制三個子題，每個子題完成後核對來源。",
+      "related": [
+        "agent",
+        "reflection"
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "停止條件與人工確認",
+      "sources": [
+        "S01",
+        "S06"
+      ],
+      "text": "為迴圈設定成功、超時或最大步數等停止條件。需要人類決策時可暫停並保存狀態，收到外部輸入後恢復。LangGraph 的 interrupt 恢復時會重跑節點開頭，前段副作用需考慮重複執行。",
+      "example": "資料檢查超過兩輪仍缺來源，就標記待補並停止發布。寄信等外部動作可安排人工確認。",
+      "related": [
+        "loop",
+        "tools"
+      ]
+    }
   ],
   "slides": [
-    {"title":"AI Agents 入門","lead":"從一次回答，走到可檢查的行動流程。","points":["看懂模型如何使用工具與觀察回饋","辨識 Tool Use、Reflection 和 Planning","交大 314515017 醫電所碩二 李宥辰"],"concepts":["agent"],"visual":"cover"},
-    {"title":"什麼時候需要 Agent？","lead":"先看任務是否需要依結果決定下一步。","points":["固定摘要任務可安排預先定義的流程","資料位置不確定時，模型可決定下一個搜尋動作","先從清楚的小任務開始，增加可觀察的回饋"],"concepts":["agent"],"visual":"compare"},
-    {"title":"Agent 的一輪如何運作","lead":"目標、行動與觀察要能接起來。","points":["模型根據目標選擇下一個行動","程式執行工具，把成功或錯誤結果回傳","根據觀察更新輸入，直到成功或觸及限制"],"concepts":["loop"],"visual":"cycle"},
-    {"title":"Tool Use：查資料與計算","lead":"工具描述決定模型看得到哪些能力。","points":["輸入需要名稱、用途與參數格式","外部程式執行呼叫並回傳結果","收到錯誤時，要修正參數或改採其他路徑"],"concepts":["tools","loop"],"visual":"tool"},
-    {"title":"Reflection：把檢查結果交回修稿","lead":"檢查標準要比「再想一次」更具體。","points":["草稿先列出每項主張的來源","審查檢查來源、概念與內容是否相符","修稿使用具體建議，最多兩輪後列出待解決項目"],"concepts":["reflection"],"visual":"reflection"},
-    {"title":"Planning：先拆任務再執行","lead":"計畫讓每一段工作的輸入與成果更明確。","points":["目標：教會初學者什麼是 Agent","子任務：整理定義、工具案例與限制","每個子任務完成後檢查，必要時補查來源"],"concepts":["planning"],"visual":"plan"},
-    {"title":"用整理報告任務串起三種方法","lead":"每個階段都留下能核對的成果。","points":["Planning 拆出三個教學子題","Tool Use 取得原始教材","Reflection 檢查主張，再修訂投影片"],"concepts":["tools","reflection","planning"],"visual":"three"},
-    {"title":"何時停止，何時交給人","lead":"為每條迴圈設定出口。","points":["條件成立就完成，失敗超過兩輪則標記待補","涉及外部動作時可暫停等待人工確認","恢復節點時，需留意工具是否會重複造成副作用"],"concepts":["safety"],"visual":"stop"},
-    {"title":"這份簡報如何由 Wiki 產生","lead":"先取得資料，再以有來源的概念頁回答教學問題。","points":["六篇來源分別整理成摘要，再合併成六個概念頁","每張投影片記錄使用的概念 ID","概念頁再連回來源 ID，可回查證據"],"concepts":["agent","reflection"],"visual":"provenance"},
-    {"title":"三題確認你看懂了","lead":"選完後可以立即查看解析。","points":["工具由哪個部分實際執行？","來源不足時應把檢查移到哪裡？","迴圈持續失敗時如何結束？"],"concepts":["tools","reflection","safety"],"visual":"quiz"},
-    {"title":"帶走一個可檢查的流程","lead":"目標清楚、觀察可見、錯誤有出口。","points":["先決定任務需要固定流程或動態決策","把工具結果作為下一輪的依據","用來源與規則檢查內容，設定重試上限"],"concepts":["agent","loop","safety"],"visual":"cycle"}
+    {
+      "title": "AI Agents 入門",
+      "lead": "從一次回答，走到可檢查的行動流程。",
+      "points": [
+        "看懂模型如何使用工具與觀察回饋",
+        "辨識 Tool Use、Reflection 和 Planning",
+        "交大 314515017 醫電所碩二 李宥辰"
+      ],
+      "concepts": [
+        "agent"
+      ],
+      "visual": "cover"
+    },
+    {
+      "title": "什麼時候需要 Agent？",
+      "lead": "先看任務是否需要依結果決定下一步。",
+      "points": [
+        "固定摘要任務可安排預先定義的流程",
+        "資料位置不確定時，模型可決定下一個搜尋動作",
+        "先從清楚的小任務開始，增加可觀察的回饋"
+      ],
+      "concepts": [
+        "agent"
+      ],
+      "visual": "compare"
+    },
+    {
+      "title": "Agent 的一輪如何運作",
+      "lead": "目標、行動與觀察要能接起來。",
+      "points": [
+        "模型根據目標選擇下一個行動",
+        "程式執行工具，把成功或錯誤結果回傳",
+        "根據觀察更新輸入，直到成功或觸及限制"
+      ],
+      "concepts": [
+        "loop"
+      ],
+      "visual": "cycle"
+    },
+    {
+      "title": "Tool Use：查資料與計算",
+      "lead": "工具描述決定模型看得到哪些能力。",
+      "points": [
+        "輸入需要名稱、用途與參數格式",
+        "外部程式執行呼叫並回傳結果",
+        "收到錯誤時，要修正參數或改採其他路徑"
+      ],
+      "concepts": [
+        "tools",
+        "loop"
+      ],
+      "visual": "tool"
+    },
+    {
+      "title": "Reflection：把檢查結果交回修稿",
+      "lead": "檢查標準要比「再想一次」更具體。",
+      "points": [
+        "草稿先列出每項主張的來源",
+        "審查檢查來源、概念與內容是否相符",
+        "修稿使用具體建議，最多兩輪後列出待解決項目"
+      ],
+      "concepts": [
+        "reflection"
+      ],
+      "visual": "reflection"
+    },
+    {
+      "title": "Planning：先拆任務再執行",
+      "lead": "計畫讓每一段工作的輸入與成果更明確。",
+      "points": [
+        "目標：教會初學者什麼是 Agent",
+        "子任務：整理定義、工具案例與限制",
+        "每個子任務完成後檢查，必要時補查來源"
+      ],
+      "concepts": [
+        "planning"
+      ],
+      "visual": "plan"
+    },
+    {
+      "title": "用整理報告任務串起三種方法",
+      "lead": "每個階段都留下能核對的成果。",
+      "points": [
+        "Planning 拆出三個教學子題",
+        "Tool Use 取得原始教材",
+        "Reflection 檢查主張，再修訂投影片"
+      ],
+      "concepts": [
+        "tools",
+        "reflection",
+        "planning"
+      ],
+      "visual": "three"
+    },
+    {
+      "title": "何時停止，何時交給人",
+      "lead": "為每條迴圈設定出口。",
+      "points": [
+        "條件成立就完成，失敗超過兩輪則標記待補",
+        "涉及外部動作時可暫停等待人工確認",
+        "恢復節點時，需留意工具是否會重複造成副作用"
+      ],
+      "concepts": [
+        "safety"
+      ],
+      "visual": "stop"
+    },
+    {
+      "title": "這份簡報如何由 Wiki 產生",
+      "lead": "先取得資料，再以有來源的概念頁回答教學問題。",
+      "points": [
+        "六篇來源分別整理成摘要，再合併成六個概念頁",
+        "每張投影片記錄使用的概念 ID",
+        "概念頁再連回來源 ID，可回查證據"
+      ],
+      "concepts": [
+        "agent",
+        "reflection"
+      ],
+      "visual": "provenance"
+    },
+    {
+      "title": "三題確認你看懂了",
+      "lead": "選完後可以立即查看解析。",
+      "points": [
+        "工具由哪個部分實際執行？",
+        "來源不足時應把檢查移到哪裡？",
+        "迴圈持續失敗時如何結束？"
+      ],
+      "concepts": [
+        "tools",
+        "reflection",
+        "safety"
+      ],
+      "visual": "quiz"
+    },
+    {
+      "title": "帶走一個可檢查的流程",
+      "lead": "目標清楚、觀察可見、錯誤有出口。",
+      "points": [
+        "先決定任務需要固定流程或動態決策",
+        "把工具結果作為下一輪的依據",
+        "用來源與規則檢查內容，設定重試上限"
+      ],
+      "concepts": [
+        "agent",
+        "loop",
+        "safety"
+      ],
+      "visual": "cycle"
+    }
   ]
 }

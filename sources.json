@@ -5,9 +5,16 @@
     "url": "https://www.anthropic.com/research/building-effective-agents",
     "topic": "工作流程、代理與評估修訂",
     "status": 200,
-    "chars": 18319,
-    "sha256": "2a77cf3a0b413483d946424d7cd7f234ecf4d90b8880db0e939e224fce843f58",
-    "fetched_at": "2026-11-22T12:58:31.010853+00:00"
+    "chars": 18323,
+    "attempts": [
+      {
+        "status": 200,
+        "chars": 18323,
+        "accepted": true
+      }
+    ],
+    "sha256": "d0e65e884b19af296ea738f3b36618431a469ae1bcd2b1bbae3b3f9dbcda9c43",
+    "fetched_at": "2026-11-30T09:03:00.850464+00:00"
   },
   {
     "id": "S02",
@@ -16,8 +23,15 @@
     "topic": "模型、目標與行動",
     "status": 200,
     "chars": 7639,
-    "sha256": "eb39ab37dece655aaaac8b4540f1bd8592006b5e4431a8a042599353acd63275",
-    "fetched_at": "2026-11-22T12:58:30.977821+00:00"
+    "attempts": [
+      {
+        "status": 200,
+        "chars": 7639,
+        "accepted": true
+      }
+    ],
+    "sha256": "927d22910836e93bab74ec57af9935d86b1aaa89f512201e4b062760dd218060",
+    "fetched_at": "2026-11-30T09:03:00.789438+00:00"
   },
   {
     "id": "S03",
@@ -26,8 +40,15 @@
     "topic": "規劃行動觀察循環",
     "status": 200,
     "chars": 5666,
-    "sha256": "65ed271d327c7417d5ec5519885987ec04b603ca9b528b9f5d22c516fa1b4581",
-    "fetched_at": "2026-11-22T12:58:30.953581+00:00"
+    "attempts": [
+      {
+        "status": 200,
+        "chars": 5666,
+        "accepted": true
+      }
+    ],
+    "sha256": "f0b09bdec178825d2c1491e845bb9355aac121e713a2942d6bac9c4f3b6c1377",
+    "fetched_at": "2026-11-30T09:03:00.767856+00:00"
   },
   {
     "id": "S04",
@@ -36,8 +57,15 @@
     "topic": "工具說明與外部執行",
     "status": 200,
     "chars": 12999,
-    "sha256": "c24cb65c03a407c3f7f70c4d32b9e2bf7cf6a8c32d3a45aa29deda62623784c7",
-    "fetched_at": "2026-11-22T12:58:31.087940+00:00"
+    "attempts": [
+      {
+        "status": 200,
+        "chars": 12999,
+        "accepted": true
+      }
+    ],
+    "sha256": "19c8e73012094d4abc3eb676270388e1617b04c789df9026607065599aa1f976",
+    "fetched_at": "2026-11-30T09:03:00.811105+00:00"
   },
   {
     "id": "S05",
@@ -45,9 +73,16 @@
     "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
     "topic": "路由與評估迴圈",
     "status": 200,
-    "chars": 24430,
-    "sha256": "e262370e9504b23a170f61f881d2edd07a16a7705209eb3cc71209f248e1e80e",
-    "fetched_at": "2026-11-22T12:58:31.089256+00:00"
+    "chars": 23258,
+    "attempts": [
+      {
+        "status": 200,
+        "chars": 23258,
+        "accepted": true
+      }
+    ],
+    "sha256": "43733dc25a5e700d3c4587d7c863b27db0ac122f08513d776e015597efb3d882",
+    "fetched_at": "2026-11-30T09:03:00.749512+00:00"
   },
   {
     "id": "S06",
@@ -55,8 +90,15 @@
     "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
     "topic": "中斷、狀態與人工確認",
     "status": 200,
-    "chars": 38907,
-    "sha256": "33967728b9820109f004bfa586011344e644474478fe277a85a4d7ea0f405d06",
-    "fetched_at": "2026-11-22T12:58:30.856664+00:00"
+    "chars": 38574,
+    "attempts": [
+      {
+        "status": 200,
+        "chars": 38574,
+        "accepted": true
+      }
+    ],
+    "sha256": "e06388f23f86f6c3b3eee3e87004db552f2ee56a3b53501373857c6aee22dee9",
+    "fetched_at": "2026-11-30T09:03:00.605156+00:00"
   }
 ]

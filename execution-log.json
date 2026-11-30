@@ -1,10 +1,111 @@
 {
-  "date": "2026-11-22",
-  "discussion": "使用者在生成 Wiki 前選擇 AI Agents 入門",
-  "source_failure": "初始醫電提案的 Analog Devices 擷取發生 ReadTimeout，之後主題改為 AI Agents",
+  "date": "2026-11-30",
+  "discussion": "先討論讀者與範圍，使用者選定 AI Agents 入門",
   "agents_ingest": {
-    "success": 6,
-    "failures": 0
+    "sources": [
+      {
+        "id": "S01",
+        "title": "Anthropic · Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "topic": "工作流程、代理與評估修訂",
+        "status": 200,
+        "chars": 18323,
+        "attempts": [
+          {
+            "status": 200,
+            "chars": 18323,
+            "accepted": true
+          }
+        ],
+        "sha256": "d0e65e884b19af296ea738f3b36618431a469ae1bcd2b1bbae3b3f9dbcda9c43",
+        "fetched_at": "2026-11-30T09:03:00.850464+00:00"
+      },
+      {
+        "id": "S02",
+        "title": "Hugging Face · What is an Agent?",
+        "url": "https://huggingface.co/learn/agents-course/en/unit1/what-are-agents",
+        "topic": "模型、目標與行動",
+        "status": 200,
+        "chars": 7639,
+        "attempts": [
+          {
+            "status": 200,
+            "chars": 7639,
+            "accepted": true
+          }
+        ],
+        "sha256": "927d22910836e93bab74ec57af9935d86b1aaa89f512201e4b062760dd218060",
+        "fetched_at": "2026-11-30T09:03:00.789438+00:00"
+      },
+      {
+        "id": "S03",
+        "title": "Hugging Face · Agent cycle",
+        "url": "https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure",
+        "topic": "規劃行動觀察循環",
+        "status": 200,
+        "chars": 5666,
+        "attempts": [
+          {
+            "status": 200,
+            "chars": 5666,
+            "accepted": true
+          }
+        ],
+        "sha256": "f0b09bdec178825d2c1491e845bb9355aac121e713a2942d6bac9c4f3b6c1377",
+        "fetched_at": "2026-11-30T09:03:00.767856+00:00"
+      },
+      {
+        "id": "S04",
+        "title": "Hugging Face · Tools",
+        "url": "https://huggingface.co/learn/agents-course/en/unit1/tools",
+        "topic": "工具說明與外部執行",
+        "status": 200,
+        "chars": 12999,
+        "attempts": [
+          {
+            "status": 200,
+            "chars": 12999,
+            "accepted": true
+          }
+        ],
+        "sha256": "19c8e73012094d4abc3eb676270388e1617b04c789df9026607065599aa1f976",
+        "fetched_at": "2026-11-30T09:03:00.811105+00:00"
+      },
+      {
+        "id": "S05",
+        "title": "LangGraph · Workflows and agents",
+        "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+        "topic": "路由與評估迴圈",
+        "status": 200,
+        "chars": 23258,
+        "attempts": [
+          {
+            "status": 200,
+            "chars": 23258,
+            "accepted": true
+          }
+        ],
+        "sha256": "43733dc25a5e700d3c4587d7c863b27db0ac122f08513d776e015597efb3d882",
+        "fetched_at": "2026-11-30T09:03:00.749512+00:00"
+      },
+      {
+        "id": "S06",
+        "title": "LangGraph · Interrupts",
+        "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+        "topic": "中斷、狀態與人工確認",
+        "status": 200,
+        "chars": 38574,
+        "attempts": [
+          {
+            "status": 200,
+            "chars": 38574,
+            "accepted": true
+          }
+        ],
+        "sha256": "e06388f23f86f6c3b3eee3e87004db552f2ee56a3b53501373857c6aee22dee9",
+        "fetched_at": "2026-11-30T09:03:00.605156+00:00"
+      }
+    ]
   },
   "wiki": {
     "source_summaries": 6,
@@ -94,6 +195,23 @@
       }
     ]
   },
-  "revision": "正文檢查移到來源寫入 Wiki 之前，概念引用檢查置於生成大綱之前",
-  "limits": "一次執行的失敗分布無法推論長期錯誤率，形式引用檢查無法保證摘要語意正確"
+  "revision": "擷取節點在快取寫入前檢查 HTTP、正文長度與主題關鍵字，每篇最多三次嘗試；HTML 建置前檢查概念及來源引用",
+  "limits": "一次執行的失敗分布無法推論長期錯誤率，形式引用檢查無法保證摘要語意正確",
+  "source_fault_test": {
+    "type": "controlled test with mocked HTTP responses and a copy of the real S04 text",
+    "source": "S04",
+    "attempts": [
+      {
+        "status": 200,
+        "chars": 7,
+        "accepted": false
+      },
+      {
+        "status": 200,
+        "chars": 12999,
+        "accepted": true
+      }
+    ],
+    "continuous_failure_attempts": 3
+  }
 }

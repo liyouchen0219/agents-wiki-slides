@@ -5,6 +5,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import requests
 from bs4 import BeautifulSoup
+from check import usable_source
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = [
@@ -16,26 +17,40 @@ SOURCES = [
     ('S06', 'LangGraph · Interrupts', 'https://docs.langchain.com/oss/python/langgraph/interrupts', '中斷、狀態與人工確認'),
 ]
 
-def fetch(source):
+def fetch(source, get=requests.get):
     sid, title, url, topic = source
-    response = requests.get(url, timeout=35)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.content, 'html.parser')
-    main = soup.find('article') or soup.find('main') or soup.body
-    for item in main.select('script,style,nav'):
-        item.decompose()
-    text = main.get_text('\n', strip=True)
-    if len(text) < 300:
-        raise ValueError('Insufficient extracted text: ' + sid)
-    (ROOT / 'raw').mkdir(exist_ok=True)
-    (ROOT / 'raw' / (sid + '.txt')).write_text(text, encoding='utf-8')
+    attempts = []
+    for _ in range(3):
+        try:
+            response = get(url, timeout=8)
+            soup = BeautifulSoup(response.content, 'html.parser')
+            main = soup.find('article') or soup.find('main') or soup.body
+            if main:
+                for item in main.select('script,style,nav'):
+                    item.decompose()
+            text = main.get_text('\n', strip=True) if main else ''
+            accepted = usable_source(sid, response.status_code, text)
+            attempts.append(dict(status=response.status_code, chars=len(text), accepted=accepted))
+            if accepted:
+                break
+        except requests.RequestException as exc:
+            attempts.append(dict(error=type(exc).__name__, accepted=False))
+    else:
+        raise ValueError(f'{sid}: no usable response after three attempts: {attempts}')
     return dict(id=sid, title=title, url=url, topic=topic,
-                status=response.status_code, chars=len(text),
+                status=response.status_code, chars=len(text), attempts=attempts,
                 sha256=hashlib.sha256(response.content).hexdigest(),
-                fetched_at=datetime.now(timezone.utc).isoformat())
+                fetched_at=datetime.now(timezone.utc).isoformat()), text
+
+def ingest():
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(fetch, SOURCES))
+    (ROOT / 'raw').mkdir(exist_ok=True)
+    for record, text in results:
+        (ROOT / 'raw' / (record['id'] + '.txt')).write_text(text, encoding='utf-8')
+    return [record for record, _ in results]
 
 if __name__ == '__main__':
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        records = list(pool.map(fetch, SOURCES))
+    records = ingest()
     (ROOT / 'sources.json').write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps([{'id':r['id'],'status':r['status'],'chars':r['chars']} for r in records]))

@@ -3,6 +3,10 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent
+EXPECTED = {'S01':'workflow','S02':'agent','S03':'observation','S04':'tool','S05':'workflow','S06':'interrupt'}
+
+def usable_source(sid, status, text):
+    return status == 200 and len(text) >= 300 and EXPECTED[sid] in text.lower()
 
 def validate(data, sources):
     errors = []
@@ -10,11 +14,10 @@ def validate(data, sources):
     concepts = {c['id']: c for c in data['concepts']}
     if len(source_ids) < 5:
         errors.append('至少五篇成功來源')
-    expected = {'S01':'workflow','S02':'agent','S03':'observation','S04':'tool','S05':'workflow','S06':'interrupt'}
     for s in sources:
         raw = ROOT / 'raw' / (s['id']+'.txt')
         text = raw.read_text(encoding='utf-8') if raw.exists() else ''
-        if s['status'] != 200 or len(text) < 300 or expected[s['id']] not in text.lower():
+        if not usable_source(s['id'], s['status'], text):
             errors.append('正文檢查失敗 '+s['id'])
     for c in concepts.values():
         if not c['sources'] or not set(c['sources']) <= source_ids:
