@@ -213,5 +213,25 @@
       }
     ],
     "continuous_failure_attempts": 3
+  },
+  "slide_reference_test": {
+    "tested_at": "2026-11-30T17:06:30+08:00",
+    "kind": "controlled input test",
+    "slide": 4,
+    "test_value": [
+      "toolz"
+    ],
+    "rejected_before_render": [
+      "投影片 4 缺少有效概念"
+    ],
+    "corrected_concepts": [
+      "tools",
+      "loop"
+    ],
+    "sources_reached": [
+      "S03",
+      "S04"
+    ],
+    "errors_after_fix": []
   }
 }
